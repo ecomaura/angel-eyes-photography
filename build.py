@@ -1,6 +1,6 @@
 import os
 from urllib.parse import quote
-V = "1.0.1"
+V = "1.0.2"
 WA = "919999999999"   # WhatsApp number: country code + number, no + or spaces
 PHONE, MAIL, CITY = "+91 99999 99999", "hello@angeleyes.example", "Your City, India"
 R = os.path.dirname(os.path.abspath(__file__))
@@ -26,9 +26,22 @@ SPRITE = ('<svg width="0" height="0" style="position:absolute" aria-hidden="true
 
 def ic(n, c=""): return f'<svg class="ic {c}" aria-hidden="true"><use href="#i-{n}"/></svg>'
 def wa(msg=""): return f"https://wa.me/{WA}" + (f"?text={quote(msg)}" if msg else "")
+PHOTO_IDS = {"hero":35325795,"page-hero":31254030,"detail shot":27457771,"portrait":18042975,"wedding":20525239,"couple":31254030,"ritual":27102252,"details":27457771,"celebration":31563803,"film still":34580047,"film":15641351,"our team":29486078,"wedding photography":20525239,"wedding films":34580047,"pre-wedding shoots":31254030,"events & celebrations":31563803}
+PHOTO_CYCLES = {"team member":[29486078,35325793,35325795]}
+PHOTO_COUNTS = {}
+def photo_url(label):
+    key = label.strip().lower()
+    if key in PHOTO_CYCLES:
+        i = PHOTO_COUNTS.get(key, 0)
+        PHOTO_COUNTS[key] = i + 1
+        pid = PHOTO_CYCLES[key][i % len(PHOTO_CYCLES[key])]
+    else:
+        pid = PHOTO_IDS.get(key, PHOTO_IDS['page-hero'])
+    return f'https://images.pexels.com/photos/{pid}/pexels-photo-{pid}.jpeg?auto=compress&cs=tinysrgb&w=1600'
+
 def img(alt, r="r45", cap=None, x="", at=""):
     c = f'<span class="cap">{cap}</span>' if cap else ""
-    return f'<div class="ph {r} {x}" {at}><img src="assets/img/placeholder.svg?v={V}" alt="{alt} (placeholder)" width="800" height="1000" loading="lazy">{c}</div>'
+    return f'<div class="ph {r} {x}" {at}><img src="{photo_url(alt)}" alt="{alt} (illustrative stock photo)" width="800" height="1000" loading="lazy">{c}</div>'
 def btn(t, h, k="btn-gold", a=True): return f'<a class="btn {k}" href="{h}">{t}{ic("arrow") if a else ""}</a>'
 def waBtn(t="Chat on WhatsApp", m="Hello Angel Eyes! I would like to know more."): return f'<a class="btn btn-wa" href="{wa(m)}" target="_blank" rel="noopener">{ic("wa")}{t}</a>'
 def head(eye, t, p="", c=False):
@@ -76,7 +89,7 @@ def shell(page, title, desc, body):
 <script src="assets/js/main.js?v={V}" defer></script></body></html>'''
 
 def pghero(eye, t, p):
-    return f'<section class="pg-hero"><div class="hero-bg" data-par><i style="background-image:url(assets/img/hero.svg?v={V})"></i></div><div class="wrap"><span class="eye c up">{eye}</span><h1 class="up" style="--d:.1s;font-size:clamp(2.6rem,8vw,4.6rem)">{t}</h1><p class="up" style="--d:.2s">{p}</p></div></section>'
+    return f'<section class="pg-hero"><div class="hero-bg" data-par><i style="background-image:url({photo_url("hero")})"></i></div><div class="wrap"><span class="eye c up">{eye}</span><h1 class="up" style="--d:.1s;font-size:clamp(2.6rem,8vw,4.6rem)">{t}</h1><p class="up" style="--d:.2s">{p}</p></div></section>'
 
 def stats(): return '<div class="stats">' + ''.join(f'<div class="stat"><b data-count="{n}" data-suf="{s}" {"data-dec=1" if d else ""}>0</b><span>{l}</span></div>' for n, s, d, l in [(10,"+",0,"Years of Experience"),(500,"+",0,"Weddings Captured"),(150,"+",0,"Pre-Wedding Stories"),(4.9,"/5",1,"Client Rating")]) + '</div>'
 
@@ -84,7 +97,7 @@ def cards(): return ''.join(f'<a class="card" href="services.html#{s}">{ic(i)}<h
 
 # ---------- pages ----------
 home = f'''
-<section class="hero"><div class="hero-bg" data-par><i style="background-image:url(assets/img/hero.svg?v={V})"></i></div>
+<section class="hero"><div class="hero-bg" data-par><i style="background-image:url({photo_url("page-hero")})"></i></div>
 <div class="wrap" style="flex:1;display:flex;flex-direction:column"><div class="hero-in">
 <span class="eye up">Wedding Photography &amp; Films</span><h1 class="up" style="--d:.12s">Capturing Love Stories</h1>
 <p class="up" style="--d:.24s">Timeless, candid and heartfelt photography for your most cherished moments.</p>
