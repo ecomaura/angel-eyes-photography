@@ -1,6 +1,6 @@
 import os
 from urllib.parse import quote
-V = "1.0.0"
+V = "1.0.1"
 WA = "919999999999"   # WhatsApp number: country code + number, no + or spaces
 PHONE, MAIL, CITY = "+91 99999 99999", "hello@angeleyes.example", "Your City, India"
 R = os.path.dirname(os.path.abspath(__file__))
