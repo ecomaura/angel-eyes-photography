@@ -1,6 +1,6 @@
 import os
 from urllib.parse import quote
-V = "1.0.2"
+V = "1.0.3"
 WA = "919999999999"   # WhatsApp number: country code + number, no + or spaces
 PHONE, MAIL, CITY = "+91 99999 99999", "hello@angeleyes.example", "Your City, India"
 R = os.path.dirname(os.path.abspath(__file__))
@@ -74,13 +74,13 @@ def shell(page, title, desc, body):
 <link rel="stylesheet" href="assets/css/style.css?v={V}"></head>
 <body data-wa="{WA}">{SPRITE}<i class="bar"></i>
 <header class="hd"><div class="wrap">
-<a class="logo" href="index.html" aria-label="Angel Eyes Photography home"><img src="assets/img/logo.svg?v={V}" alt="Angel Eyes Photography" width="162" height="40"></a>
+<a class="logo" href="index.html" aria-label="Angel Eyes Photography home"><img src="assets/img/logo.png?v={V}" alt="Angel Eyes Photography" width="155" height="44"></a>
 <nav class="nav" aria-label="Main"><ul>{nav}</ul></nav>
 <a class="btn btn-ghost hd-cta" href="contact.html">Get in Touch{ic("arrow")}</a>
 <button class="burger" aria-label="Menu" aria-expanded="false">{ic("menu","m")}{ic("x","x")}</button></div></header>
 <main>{body}</main>
 <footer class="ft"><div class="wrap"><div class="ft-g">
-<div><img src="assets/img/logo.svg?v={V}" alt="Angel Eyes Photography" width="162" height="40" style="height:44px;width:auto"><p>Timeless, candid and heartfelt photography and films for your most cherished moments.</p>
+<div><img src="assets/img/logo.png?v={V}" alt="Angel Eyes Photography" width="155" height="44" style="height:52px;width:auto"><p>Timeless, candid and heartfelt photography and films for your most cherished moments.</p>
 <div class="soc"><a href="#" aria-label="Instagram">{ic("insta")}</a><a href="{wa()}" target="_blank" rel="noopener" aria-label="WhatsApp">{ic("wa")}</a><a href="mailto:{MAIL}" aria-label="Email">{ic("mail")}</a></div></div>
 <div><h4>Explore</h4><ul>{foot}</ul></div><div><h4>Services</h4><ul>{fs}</ul></div>
 <div><h4>Contact</h4><ul><li><a href="tel:{PHONE.replace(" ","")}">{PHONE}</a></li><li><a href="mailto:{MAIL}">{MAIL}</a></li><li><span style="color:var(--mut)">{CITY}</span></li></ul></div>
@@ -167,6 +167,5 @@ os.makedirs(f"{R}/assets/img", exist_ok=True)
 W = lambda n, s: open(f"{R}/assets/img/{n}", "w").write(s)
 W("placeholder.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a2c20"/><stop offset="1" stop-color="#1a130e"/></linearGradient></defs><rect width="800" height="1000" fill="url(#g)"/><g transform="translate(360 460) scale(3.3)" fill="none" stroke="#c9a06a" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></g></svg>')
 W("hero.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="g" cx=".7" cy=".4" r=".8"><stop offset="0" stop-color="#6b4a2f"/><stop offset=".55" stop-color="#2b1f16"/><stop offset="1" stop-color="#0d0b09"/></radialGradient></defs><rect width="1920" height="1080" fill="url(#g)"/></svg>')
-W("logo.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 64"><rect x="2" y="10" width="1.5" height="44" fill="#c9a06a"/><text x="20" y="35" font-family="Georgia,\'Times New Roman\',serif" font-size="24" letter-spacing="4" fill="#f4efe9">ANGEL EYES</text><text x="22" y="53" font-family="Arial,sans-serif" font-size="9" letter-spacing="6" fill="#f4efe9">PHOTOGRAPHY</text></svg>')
 W("favicon.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#0d0b09" stroke="#c9a06a" stroke-width="2"/><text x="32" y="40" text-anchor="middle" font-family="Georgia,serif" font-size="24" fill="#c9a06a">AE</text></svg>')
 open(f"{R}/.nojekyll", "w").write("")
