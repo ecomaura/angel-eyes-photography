@@ -26,7 +26,7 @@ SPRITE = ('<svg width="0" height="0" style="position:absolute" aria-hidden="true
 
 def ic(n, c=""): return f'<svg class="ic {c}" aria-hidden="true"><use href="#i-{n}"/></svg>'
 def wa(msg=""): return f"https://wa.me/{WA}" + (f"?text={quote(msg)}" if msg else "")
-PHOTO_IDS = {"hero":35325795,"page-hero":31254030,"detail shot":27457771,"portrait":18042975,"wedding":20525239,"couple":31254030,"ritual":27102252,"details":27457771,"celebration":31563803,"film still":34580047,"film":15641351,"our team":29486078,"wedding photography":20525239,"wedding films":34580047,"pre-wedding shoots":31254030,"events & celebrations":31563803}
+PHOTO_IDS = {"hero":34580047,"page-hero":27457771,"detail shot":27457771,"portrait":18042975,"wedding":20525239,"couple":31254030,"ritual":27102252,"details":27457771,"celebration":31563803,"film still":34580047,"film":15641351,"our team":29486078,"wedding photography":20525239,"wedding films":34580047,"pre-wedding shoots":31254030,"events & celebrations":31563803}
 PHOTO_CYCLES = {"team member":[29486078,35325793,35325795]}
 PHOTO_COUNTS = {}
 def photo_url(label):
