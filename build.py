@@ -1,6 +1,6 @@
 import os
 from urllib.parse import quote
-V = "1.0.3"
+V = "2.0.0"
 WA = "919999999999"   # WhatsApp number: country code + number, no + or spaces
 PHONE, MAIL, CITY = "+91 99999 99999", "hello@angeleyes.example", "Your City, India"
 R = os.path.dirname(os.path.abspath(__file__))
@@ -66,10 +66,10 @@ def shell(page, title, desc, body):
     fs = "".join(f'<li><a href="services.html#{s}">{t}</a></li>' for s, _, t, _ in SERV)
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>{title} | Angel Eyes Photography</title><meta name="description" content="{desc}"><meta name="theme-color" content="#0d0b09">
+<title>{title} | Angel Eyes Photography</title><meta name="description" content="{desc}"><meta name="theme-color" content="#0f3d33">
 <link rel="icon" href="assets/img/favicon.svg?v={V}" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="assets/css/style.css?v={V}"></head>
 <body data-wa="{WA}">{SPRITE}<i class="bar"></i>
@@ -89,7 +89,7 @@ def shell(page, title, desc, body):
 <script src="assets/js/main.js?v={V}" defer></script></body></html>'''
 
 def pghero(eye, t, p):
-    return f'<section class="pg-hero"><div class="hero-bg" data-par><i style="background-image:url({photo_url("hero")})"></i></div><div class="wrap"><span class="eye c up">{eye}</span><h1 class="up" style="--d:.1s;font-size:clamp(2.6rem,8vw,4.6rem)">{t}</h1><p class="up" style="--d:.2s">{p}</p></div></section>'
+    return f'<section class="pg-hero"><div class="wrap pg-grid"><div><span class="eye up">{eye}</span><h1>{t}</h1><p>{p}</p></div><img class="pg-arch" src="{photo_url("hero")}" alt=""></div></section>'
 
 def stats(): return '<div class="stats">' + ''.join(f'<div class="stat"><b data-count="{n}" data-suf="{s}" {"data-dec=1" if d else ""}>0</b><span>{l}</span></div>' for n, s, d, l in [(10,"+",0,"Years of Experience"),(500,"+",0,"Weddings Captured"),(150,"+",0,"Pre-Wedding Stories"),(4.9,"/5",1,"Client Rating")]) + '</div>'
 
@@ -97,11 +97,11 @@ def cards(): return ''.join(f'<a class="card" href="services.html#{s}">{ic(i)}<h
 
 # ---------- pages ----------
 home = f'''
-<section class="hero"><div class="hero-bg" data-par><i style="background-image:url({photo_url("page-hero")})"></i></div>
-<div class="wrap" style="flex:1;display:flex;flex-direction:column"><div class="hero-in">
+<section class="hero"><div class="wrap"><div class="hero-grid"><div class="hero-in">
 <span class="eye up">Wedding Photography &amp; Films</span><h1 class="up" style="--d:.12s">Capturing Love Stories</h1>
 <p class="up" style="--d:.24s">Timeless, candid and heartfelt photography for your most cherished moments.</p>
 <div class="row up" style="--d:.36s">{btn("View Portfolio","portfolio.html")}{btn("Our Services","services.html","btn-ghost",False)}</div></div>
+<div class="arches"><img src="{photo_url("page-hero")}" alt="Wedding (illustrative stock photo)"><img src="{photo_url("couple")}" alt="Couple (illustrative stock photo)"></div></div>
 <div class="up" style="--d:.5s">{stats()}</div></div></section>
 <div class="mq" aria-hidden="true"><div>{"".join(f"<span>{w}</span>" for w in ["Candid","Cinematic","Timeless","Heartfelt","Honest","Destination","Traditional","Editorial"]*2)}</div></div>
 <section class="sec light"><div class="wrap split">
@@ -167,5 +167,5 @@ os.makedirs(f"{R}/assets/img", exist_ok=True)
 W = lambda n, s: open(f"{R}/assets/img/{n}", "w").write(s)
 W("placeholder.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a2c20"/><stop offset="1" stop-color="#1a130e"/></linearGradient></defs><rect width="800" height="1000" fill="url(#g)"/><g transform="translate(360 460) scale(3.3)" fill="none" stroke="#c9a06a" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></g></svg>')
 W("hero.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="g" cx=".7" cy=".4" r=".8"><stop offset="0" stop-color="#6b4a2f"/><stop offset=".55" stop-color="#2b1f16"/><stop offset="1" stop-color="#0d0b09"/></radialGradient></defs><rect width="1920" height="1080" fill="url(#g)"/></svg>')
-W("favicon.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#0d0b09" stroke="#c9a06a" stroke-width="2"/><text x="32" y="40" text-anchor="middle" font-family="Georgia,serif" font-size="24" fill="#c9a06a">AE</text></svg>')
+W("favicon.svg", '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#0f3d33" stroke="#f2a71b" stroke-width="2"/><text x="32" y="40" text-anchor="middle" font-family="Georgia,serif" font-size="24" fill="#f2a71b">AE</text></svg>')
 open(f"{R}/.nojekyll", "w").write("")
