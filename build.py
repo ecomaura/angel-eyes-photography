@@ -1,6 +1,6 @@
 import os
 from urllib.parse import quote
-V = "1.0.3"
+V = "3.0.0"
 WA = "919999999999"   # WhatsApp number: country code + number, no + or spaces
 PHONE, MAIL, CITY = "+91 99999 99999", "hello@angeleyes.example", "Your City, India"
 R = os.path.dirname(os.path.abspath(__file__))
@@ -66,10 +66,10 @@ def shell(page, title, desc, body):
     fs = "".join(f'<li><a href="services.html#{s}">{t}</a></li>' for s, _, t, _ in SERV)
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>{title} | Angel Eyes Photography</title><meta name="description" content="{desc}"><meta name="theme-color" content="#0d0b09">
+<title>{title} | Angel Eyes Photography</title><meta name="description" content="{desc}"><meta name="theme-color" content="#fcfcfa">
 <link rel="icon" href="assets/img/favicon.svg?v={V}" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="assets/css/style.css?v={V}"></head>
 <body data-wa="{WA}">{SPRITE}<i class="bar"></i>
@@ -89,7 +89,7 @@ def shell(page, title, desc, body):
 <script src="assets/js/main.js?v={V}" defer></script></body></html>'''
 
 def pghero(eye, t, p):
-    return f'<section class="pg-hero"><div class="hero-bg" data-par><i style="background-image:url({photo_url("hero")})"></i></div><div class="wrap"><span class="eye c up">{eye}</span><h1 class="up" style="--d:.1s;font-size:clamp(2.6rem,8vw,4.6rem)">{t}</h1><p class="up" style="--d:.2s">{p}</p></div></section>'
+    return f'<section class="pg-hero"><div class="wrap"><span class="eye up">{eye}</span><h1 class="up" style="--d:.1s">{t}</h1><p class="up" style="--d:.2s">{p}</p></div></section>'
 
 def stats(): return '<div class="stats">' + ''.join(f'<div class="stat"><b data-count="{n}" data-suf="{s}" {"data-dec=1" if d else ""}>0</b><span>{l}</span></div>' for n, s, d, l in [(10,"+",0,"Years of Experience"),(500,"+",0,"Weddings Captured"),(150,"+",0,"Pre-Wedding Stories"),(4.9,"/5",1,"Client Rating")]) + '</div>'
 
@@ -97,12 +97,11 @@ def cards(): return ''.join(f'<a class="card" href="services.html#{s}">{ic(i)}<h
 
 # ---------- pages ----------
 home = f'''
-<section class="hero"><div class="hero-bg" data-par><i style="background-image:url({photo_url("page-hero")})"></i></div>
-<div class="wrap" style="flex:1;display:flex;flex-direction:column"><div class="hero-in">
-<span class="eye up">Wedding Photography &amp; Films</span><h1 class="up" style="--d:.12s">Capturing Love Stories</h1>
-<p class="up" style="--d:.24s">Timeless, candid and heartfelt photography for your most cherished moments.</p>
-<div class="row up" style="--d:.36s">{btn("View Portfolio","portfolio.html")}{btn("Our Services","services.html","btn-ghost",False)}</div></div>
-<div class="up" style="--d:.5s">{stats()}</div></div></section>
+<section class="hero"><div class="wrap"><div class="hero-in">
+<span class="eye up">Wedding Photography &amp; Films</span><h1 class="up" style="--d:.1s">Capturing Love Stories</h1>
+<p class="up" style="--d:.2s">Timeless, candid and heartfelt photography for your most cherished moments.</p>
+<div class="row up" style="--d:.3s">{btn("View Portfolio","portfolio.html")}{btn("Our Services","services.html","btn-ghost",False)}</div></div>
+<img class="hero-img" src="{photo_url("page-hero")}" alt="Wedding moment (illustrative stock photo)">{stats()}</div></section>
 <div class="mq" aria-hidden="true"><div>{"".join(f"<span>{w}</span>" for w in ["Candid","Cinematic","Timeless","Heartfelt","Honest","Destination","Traditional","Editorial"]*2)}</div></div>
 <section class="sec light"><div class="wrap split">
 <div class="stack rv"><div class="ph a">{img("Detail shot","r11")[img("Detail shot","r11").index("<img"):-6]}</div><div class="ph b">{img("Portrait","r11")[img("Portrait","r11").index("<img"):-6]}</div></div>
