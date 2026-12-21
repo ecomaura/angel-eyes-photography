@@ -1,6 +1,6 @@
 import os
 R = os.path.dirname(os.path.abspath(__file__))
-V = "5.0.1"
+V = "5.0.2"
 WA = "919999999999"  # WhatsApp number: country code + number
 NAV = [("index","Home"),("weddings","Weddings"),("couples","Couples"),("portraits","Portraits"),("headshots","Headshots"),
        ("boudoir","Boudoir"),("about","About Me"),("testimonials","Testimonials"),("contact","Contact")]
