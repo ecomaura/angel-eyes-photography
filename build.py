@@ -1,6 +1,6 @@
 import os
 from urllib.parse import quote
-V = "3.0.0"
+V = "3.0.1"
 WA = "919999999999"   # WhatsApp number: country code + number, no + or spaces
 PHONE, MAIL, CITY = "+91 99999 99999", "hello@angeleyes.example", "Your City, India"
 R = os.path.dirname(os.path.abspath(__file__))
@@ -69,7 +69,7 @@ def shell(page, title, desc, body):
 <title>{title} | Angel Eyes Photography</title><meta name="description" content="{desc}"><meta name="theme-color" content="#fcfcfa">
 <link rel="icon" href="assets/img/favicon.svg?v={V}" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="assets/css/style.css?v={V}"></head>
 <body data-wa="{WA}">{SPRITE}<i class="bar"></i>
